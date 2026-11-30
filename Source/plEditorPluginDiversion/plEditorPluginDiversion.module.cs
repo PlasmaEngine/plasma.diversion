@@ -15,5 +15,9 @@ public class EditorPluginDiversionModule : ModuleRules
         // The Version Control panel is engine-drawn UI: the editor's widgets and the UI elements they build.
         PlasmaPackageSdk.AddImportLibrary(this, context, "plEditorUi");
         PlasmaPackageSdk.AddImportLibrary(this, context, "plGameUiPlugin");
+
+        // The panels keep file-local layout constants and menu ids under the same names (s_fToolbarHeight, the menu
+        // enums), which collide when the files share a unity batch.
+        UseUnityBuild = false;
     }
 }
