@@ -94,7 +94,7 @@ namespace
     if (fWidth <= 0.0f)
       return {};
 
-    const plUInt32 uiChars = plStringUtils::GetCharacterCount(sText.GetStartPointer(), sText.GetEndPointer());
+    const plUInt32 uiChars = plUnicodeUtils::CountUtf8Characters(sText.GetStartPointer(), sText.GetEndPointer());
 
     plUInt32 uiLow = 0;
     plUInt32 uiHigh = uiChars;
